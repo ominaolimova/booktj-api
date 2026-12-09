@@ -37,7 +37,7 @@ app.MapGet("/books/count", async () =>
     using var conn = new NpgsqlConnection(cs);
 
     return await conn.ExecuteScalarAsync<int>(
-        "SELECT COUNT(*) FROM bookss");
+        "SELECT COUNT(*) FROM books");
 });
 
 app.Run();
