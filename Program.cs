@@ -16,7 +16,7 @@ app.MapGet("/books/{id:int}", async (int id) =>
     using var conn = new NpgsqlConnection(cs);
 
     var book = await conn.QueryFirstOrDefaultAsync<Book>(
-        "SELECT id, title, author, price FROM books ORDER BY title",
+        "SELECT id, title, author, price FROM books WHERE id = @Id",
         new { Id = id });
 
     return book is null ? Results.NotFound() : Results.Ok(book);
@@ -27,7 +27,7 @@ app.MapGet("/books/count", async () =>
     using var conn = new NpgsqlConnection(cs);
 
     return await conn.ExecuteScalarAsync<int>(
-        "SELECT COUNT(*) FROM books");
+        "SELECT id, title, author, price FROM books ORDER BY title");
 });
 
 
