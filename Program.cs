@@ -11,6 +11,16 @@ var app = builder.Build();
 
 app.MapGet("/", () => "Hello World!");
 
+app.MapGet("/books", async () =>
+{
+    using var conn = new NpgsqlConnection(cs);
+
+    var books = await conn.QueryAsync<Book>(
+        "SELECT id, title, author, price FROM books ORDER BY price");
+
+    return Results.Ok(books);
+});
+
 app.MapGet("/books/{id:int}", async (int id) =>
 {
     using var conn = new NpgsqlConnection(cs);
